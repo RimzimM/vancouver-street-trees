@@ -4,6 +4,8 @@ An interactive map of Vancouver's 184,000+ street trees by neighbourhood. Filter
 
 **Live:** https://vancouver-street-trees.vercel.app
 
+![Cherry and plum trees by neighbourhood, with Kitsilano selected](docs/screenshot.jpg)
+
 Built with **Next.js 15, React 19, TypeScript, D3 (d3-geo, d3-scale) and Tailwind CSS**, using the City of Vancouver's open data.
 
 ## Features
@@ -52,7 +54,7 @@ TREES_SAMPLE_DATA=1 npm run dev   # offline sample (shapes and splits are not re
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | 16 Jest + React Testing Library tests: geometry, stats, API paging, and the explorer UI |
+| `npm test` | 17 Jest + React Testing Library tests: geometry, stats, API paging, and the explorer UI |
 | `npm run lint` / `npm run typecheck` | ESLint and TypeScript |
 | `npm run build` | Production build (fetches live data) |
 

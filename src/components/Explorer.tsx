@@ -39,6 +39,8 @@ export function Explorer({ data }: { data: TreeData }) {
 
   const subject = genus === ALL ? "trees" : `${genusLabel(genus).toLowerCase()} trees`;
   const cityCount = stats.reduce((s, a) => s + a.count, 0);
+  // City-wide total also counts trees with no neighbourhood recorded.
+  const cityWide = data.rows.filter((r) => r.genus === genus).reduce((s, r) => s + r.count, 0);
   const sel = selected ? statMap.get(selected) : undefined;
   const mix = genusMix(data, selected).slice(0, 6);
   const mixTotal = selected ? (data.totals[selected] ?? 0) : data.total;
@@ -151,7 +153,7 @@ export function Explorer({ data }: { data: TreeData }) {
           <dl className="mt-4 grid grid-cols-2 gap-3">
             <Stat
               label={genus === ALL ? "Street trees" : genusLabel(genus)}
-              value={formatInt(sel ? sel.count : genus === ALL ? data.total : cityCount)}
+              value={formatInt(sel ? sel.count : genus === ALL ? data.total : cityWide)}
             />
             {sel ? (
               <>

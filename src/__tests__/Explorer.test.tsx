@@ -44,3 +44,14 @@ describe("Explorer", () => {
     expect(within(rows[1]).getByRole("rowheader")).toHaveTextContent("Hastings-Sunrise");
   });
 });
+
+describe("Explorer city totals", () => {
+  it("includes trees with no neighbourhood in the city-wide count", async () => {
+    const data = sampleTreeData();
+    data.rows.push({ area: null, genus: "PRUNUS", count: 238, avgHeight: 10 });
+    render(<Explorer data={data} />);
+    await userEvent.click(screen.getByRole("radio", { name: "Cherry & plum" }));
+    const expected = data.rows.filter((r) => r.genus === "PRUNUS").reduce((s, r) => s + r.count, 0);
+    expect(screen.getByText(new Intl.NumberFormat("en-CA").format(expected))).toBeInTheDocument();
+  });
+});
